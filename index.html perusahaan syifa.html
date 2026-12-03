@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Syifa Digital - Company Profile</title>
+<meta name="description" content="Syifa Digital, studio kreatif yang membantu bisnis tampil online lewat website, desain, dan strategi digital.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+
+<!-- ================= CSS (TAMPILAN) =================
+     Warna ada di variabel (--nama). Ganti --aksen untuk mengubah warna utama. -->
+<style>
+:root {
+  --bg: #f6f8fc; --kartu: #ffffff; --teks: #14213d; --teks-redup: #5b667a;
+  --garis: #dde3ee; --aksen: #1d4ed8; --aksen-teks: #ffffff; --lembut: #e8efff;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0e1522; --kartu: #172033; --teks: #e8edf6; --teks-redup: #98a4ba;
+    --garis: #2a3650; --aksen: #6c9bff; --aksen-teks: #0e1522; --lembut: #1b2a4a;
+  }
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 72px; }
+body {
+  margin: 0; background: var(--bg); color: var(--teks);
+  font-family: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  line-height: 1.6;
+}
+.wadah { max-width: 1040px; margin: 0 auto; padding: 0 16px; }
+section { padding: 56px 0; }
+h1, h2, h3 { line-height: 1.2; margin: 0; }
+h2 { font-size: 1.7rem; font-weight: 800; margin-bottom: 8px; }
+.sub { color: var(--teks-redup); margin: 0 0 28px; max-width: 60ch; }
+
+/* Menu atas */
+.menu { position: sticky; top: 0; z-index: 10; background: var(--bg); border-bottom: 1px solid var(--garis); }
+.menu .wadah { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-top: 12px; padding-bottom: 12px; }
+.merek { font-weight: 800; font-size: 1.1rem; color: var(--teks); text-decoration: none; white-space: nowrap; }
+.merek span { color: var(--aksen); }
+.menu nav { display: flex; gap: 16px; overflow-x: auto; }
+.menu nav a { color: var(--teks-redup); text-decoration: none; font-weight: 600; font-size: 0.9rem; white-space: nowrap; }
+.menu nav a:hover { color: var(--aksen); }
+
+/* Tombol */
+.tombol {
+  display: inline-block; background: var(--aksen); color: var(--aksen-teks);
+  padding: 12px 20px; border-radius: 10px; font-weight: 600; text-decoration: none;
+}
+.tombol.sekunder { background: transparent; color: var(--teks); border: 1px solid var(--garis); }
+a:focus-visible, .tombol:focus-visible { outline: 2px solid var(--aksen); outline-offset: 2px; }
+
+/* Beranda */
+.hero { padding: 72px 0 56px; }
+.hero .label { display: inline-block; background: var(--lembut); color: var(--aksen); font-weight: 600; font-size: 0.85rem; padding: 4px 12px; border-radius: 999px; margin-bottom: 16px; }
+.hero h1 { font-size: clamp(2rem, 6vw, 3.2rem); font-weight: 800; max-width: 16ch; }
+.hero p { color: var(--teks-redup); font-size: 1.1rem; max-width: 52ch; margin: 16px 0 24px; }
+.hero .aksi { display: flex; gap: 12px; flex-wrap: wrap; }
+.angka { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px; margin-top: 40px; }
+.angka div { background: var(--kartu); border: 1px solid var(--garis); border-radius: 14px; padding: 16px; }
+.angka strong { display: block; font-size: 1.6rem; font-weight: 800; color: var(--aksen); }
+.angka span { color: var(--teks-redup); font-size: 0.9rem; }
+
+/* Kartu (layanan, tim, nilai) */
+.kisi { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+.kartu { background: var(--kartu); border: 1px solid var(--garis); border-radius: 14px; padding: 20px; }
+.kartu h3 { font-size: 1.05rem; margin-bottom: 6px; }
+.kartu p { margin: 0; color: var(--teks-redup); font-size: 0.95rem; }
+.ikon {
+  width: 44px; height: 44px; border-radius: 12px; background: var(--lembut); color: var(--aksen);
+  display: grid; place-items: center; font-weight: 800; margin-bottom: 12px;
+}
+
+/* Tentang */
+.tentang { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; align-items: start; }
+.tentang p { color: var(--teks-redup); margin: 0 0 12px; }
+.visimisi { display: grid; gap: 12px; }
+
+/* Tim */
+.tim { text-align: center; }
+.avatar {
+  width: 72px; height: 72px; border-radius: 50%; margin: 0 auto 12px;
+  background: var(--lembut); color: var(--aksen); display: grid; place-items: center;
+  font-weight: 800; font-size: 1.3rem;
+}
+.kartu.bos { border-color: var(--aksen); }
+.tim .peran { color: var(--aksen); font-weight: 600; font-size: 0.85rem; margin-bottom: 6px; }
+
+/* Kontak */
+.kontak { background: var(--kartu); border: 1px solid var(--garis); border-radius: 18px; padding: 28px; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 24px; }
+.kontak dl { margin: 0; }
+.kontak dt { color: var(--teks-redup); font-size: 0.85rem; margin-top: 12px; }
+.kontak dd { margin: 0; font-weight: 600; }
+
+footer { border-top: 1px solid var(--garis); padding: 24px 0; color: var(--teks-redup); font-size: 0.9rem; text-align: center; }
+</style>
+</head>
+<body>
+
+<!-- ================= HTML (ISI HALAMAN) ================= -->
+
+<!-- Menu atas -->
+<header class="menu">
+  <div class="wadah">
+    <a class="merek" href="#beranda">Syifa<span>Digital</span></a>
+    <nav aria-label="Menu utama">
+      <a href="#tentang">Tentang</a>
+      <a href="#layanan">Layanan</a>
+      <a href="#tim">Tim</a>
+      <a href="#kontak">Kontak</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <!-- BERANDA -->
+  <section class="hero" id="beranda">
+    <div class="wadah">
+      <span class="label">Studio kreatif sejak 2020</span>
+      <h1>Membantu bisnis tampil hebat di dunia digital</h1>
+      <p>Kami membuat website, desain, dan strategi digital yang rapi, cepat, dan mudah dipakai, supaya usahamu lebih mudah ditemukan pelanggan.</p>
+      <div class="aksi">
+        <a class="tombol" href="#kontak">Hubungi Kami</a>
+        <a class="tombol sekunder" href="#layanan">Lihat Layanan</a>
+      </div>
+      <div class="angka">
+        <div><strong>120+</strong><span>Proyek selesai</span></div>
+        <div><strong>80+</strong><span>Klien puas</span></div>
+        <div><strong>6 tahun</strong><span>Pengalaman</span></div>
+        <div><strong>6</strong><span>Anggota tim</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TENTANG -->
+  <section id="tentang">
+    <div class="wadah">
+      <h2>Tentang Kami</h2>
+      <p class="sub">Siapa kami dan apa yang kami percaya.</p>
+      <div class="tentang">
+        <div>
+          <p>Syifa Digital didirikan pada tahun 2020 oleh Syifa Fitria di Indonesia. Kami adalah tim kecil yang percaya bahwa setiap usaha, sekecil apa pun, berhak punya kehadiran online yang profesional.</p>
+          <p>Kami bekerja dekat dengan klien, mendengarkan kebutuhan mereka, lalu mengubahnya menjadi produk digital yang berguna dan mudah dirawat.</p>
+        </div>
+        <div class="visimisi">
+          <div class="kartu">
+            <h3>Visi</h3>
+            <p>Menjadi mitra digital terpercaya bagi usaha kecil dan menengah di seluruh Indonesia.</p>
+          </div>
+          <div class="kartu">
+            <h3>Misi</h3>
+            <p>Memberikan solusi digital yang terjangkau, berkualitas, dan selesai tepat waktu.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LAYANAN -->
+  <section id="layanan">
+    <div class="wadah">
+      <h2>Layanan Kami</h2>
+      <p class="sub">Dari ide sampai tayang, kami bantu semuanya.</p>
+      <div class="kisi">
+        <article class="kartu">
+          <div class="ikon">W</div>
+          <h3>Pembuatan Website</h3>
+          <p>Website company profile, toko online, dan landing page yang cepat dan nyaman dibuka di HP.</p>
+        </article>
+        <article class="kartu">
+          <div class="ikon">D</div>
+          <h3>Desain Grafis</h3>
+          <p>Logo, poster, dan materi promosi yang membuat merekmu mudah diingat.</p>
+        </article>
+        <article class="kartu">
+          <div class="ikon">M</div>
+          <h3>Pemasaran Digital</h3>
+          <p>Pengelolaan media sosial dan konten supaya usahamu dikenal lebih banyak orang.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- TIM -->
+  <section id="tim">
+    <div class="wadah">
+      <h2>Tim Kami</h2>
+      <p class="sub">Dipimpin langsung oleh pendiri, dibantu tim yang solid di setiap bidang.</p>
+      <div class="kisi">
+        <article class="kartu tim bos">
+          <div class="avatar">SF</div>
+          <h3>Syifa Fitria</h3>
+          <div class="peran">Pendiri &amp; Direktur Utama</div>
+          <p>Memimpin arah, strategi, dan budaya kerja perusahaan.</p>
+        </article>
+        <article class="kartu tim">
+          <div class="avatar">RM</div>
+          <h3>Rina Maharani</h3>
+          <div class="peran">Manajer Operasional</div>
+          <p>Memastikan setiap proyek berjalan rapi dan selesai tepat waktu.</p>
+        </article>
+        <article class="kartu tim">
+          <div class="avatar">DS</div>
+          <h3>Dimas Saputra</h3>
+          <div class="peran">Pengembang Web</div>
+          <p>Mengubah desain menjadi website yang cepat dan lancar dipakai.</p>
+        </article>
+        <article class="kartu tim">
+          <div class="avatar">NP</div>
+          <h3>Nabila Putri</h3>
+          <div class="peran">Desainer Grafis</div>
+          <p>Merancang logo dan tampilan yang bersih dan mudah diingat.</p>
+        </article>
+        <article class="kartu tim">
+          <div class="avatar">RA</div>
+          <h3>Rafi Ardiansyah</h3>
+          <div class="peran">Konten &amp; Media Sosial</div>
+          <p>Mengelola konten supaya klien dikenal lebih banyak orang.</p>
+        </article>
+        <article class="kartu tim">
+          <div class="avatar">CA</div>
+          <h3>Citra Anjani</h3>
+          <div class="peran">Admin &amp; Keuangan</div>
+          <p>Mengurus administrasi, penawaran, dan pembayaran klien.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- KONTAK -->
+  <section id="kontak">
+    <div class="wadah">
+      <h2>Hubungi Kami</h2>
+      <p class="sub">Punya proyek atau pertanyaan? Kami senang mendengarnya.</p>
+      <div class="kontak">
+        <dl>
+          <dt>Alamat</dt>
+          <dd>Jl. Merdeka No. 10, Kota Contoh, Indonesia</dd>
+          <dt>Email</dt>
+          <dd>halo@syifadigital.example</dd>
+          <dt>Telepon</dt>
+          <dd>0812-3456-7890</dd>
+          <dt>Jam kerja</dt>
+          <dd>Senin - Jumat, 08.00 - 17.00 WIB</dd>
+        </dl>
+        <div>
+          <p>Kirim pesan langsung lewat email, kami balas maksimal 1 x 24 jam.</p>
+          <a class="tombol" href="mailto:halo@syifadigital.example?subject=Pertanyaan%20proyek">Kirim Email</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wadah">&copy; 2026 Syifa Digital. Semua hak dilindungi.</div>
+</footer>
+
+</body>
+</html>
